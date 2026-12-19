@@ -47,6 +47,24 @@ ListViewItemWithActions {
     width: parent ? parent.width : 0
     height: Theme.itemHeightLarge
 
+    // A picture without a thumbnail (a damaged file, no thumbnailer) shows the icon of a picture file
+    iconDelegate: Component {
+        Image {
+            property bool failed: false
+            width: parent.width
+            height: parent.height
+            sourceSize.width: width
+            sourceSize.height: height
+            fillMode: Image.PreserveAspectFit
+            source: failed ? "image://theme/file-image-o" : delegate.icon
+            onStatusChanged: {
+                if (status === Image.Error) {
+                    failed = true
+                }
+            }
+        }
+    }
+
     actions: [
         ActionButton{
             id: removeButton

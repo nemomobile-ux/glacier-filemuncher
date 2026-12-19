@@ -42,9 +42,10 @@ shot 04-empty-folder
 tap 32 768
 waitfor pageStack.depth === 1 && !pageStack.busy
 
-# Pictures: an image shows itself as the icon
+# Pictures: an image shows itself as the icon, a damaged one the icon of a picture file
 tap 400 365
 waitfor pageStack.depth === 2 && !pageStack.busy && pageStack.currentItem.path.endsWith("/Pictures")
+waitfor (function f(i) { return String(i.source).endsWith("/file-image-o") || i.children.some(f) })(pageStack.currentItem)
 wait 1000
 shot 05-pictures
 tap 32 768
