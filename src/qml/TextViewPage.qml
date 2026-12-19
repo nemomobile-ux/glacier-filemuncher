@@ -30,6 +30,7 @@
  */
 
 import QtQuick
+import QtQuick.Controls
 import Nemo
 import Nemo.Controls
 import org.nemomobile.glacier.filemuncher
@@ -51,12 +52,8 @@ Page {
     FileTools{
         id: fileTools
 
-        onFileContentChanged: {
+        onFileContentChanged: function(content) {
             testo.text = content;
-        }
-
-        onPathChanged: {
-            console.log(path)
         }
     }
 
@@ -64,7 +61,7 @@ Page {
         id:testo
         anchors.fill: parent
         readOnly: true
-        textColor: Theme.textColor
+        color: Theme.textColor
         font.pixelSize: Theme.fontSizeMedium
     }
 }
