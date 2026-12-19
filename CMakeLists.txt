@@ -32,7 +32,13 @@ set(QT_MIN_VERSION "6.0.0")
 find_package(Qt6 ${QT_MIN_VERSION} COMPONENTS Gui Qml Quick LinguistTools REQUIRED)
 find_package(Glacier COMPONENTS App REQUIRED)
 
+option(BUILD_TESTS "Build the tests" OFF)
+
 add_subdirectory(src)
+if(BUILD_TESTS)
+	enable_testing()
+	add_subdirectory(tests)
+endif()
 
 # Translations
 file(GLOB TS_FILES translations/*.ts)

@@ -1,0 +1,116 @@
+# glacier-filemuncher (Files): the home folder of tests/ui-steps-home.sh in landscape and portrait, folders, the open
+# dialog of a file, an empty folder, hidden files, a new folder, the path field and the root folder.
+# Rows and buttons have no objectName: the steps tap window coordinates. Landscape 1280x800: header strip on the left
+# (back button at the bottom, a tap on the free strip opens the drawer), rows 63 px apart from y=113.
+# Portrait 480x800: header on top. Checks on the list use the content of the page (its first child): the list is
+# its second item, the dialogs are the items with a headingText.
+# Not covered yet: the actions of a row (remove, details) open with press and hold, which the steps cannot do.
+js __window.width = 1280
+js __window.height = 800
+waitfor pageStack.depth === 1 && !pageStack.busy && pageStack.currentItem.path !== ""
+waitfor pageStack.currentItem.children[0].children[1].count === 6
+wait 1000
+shot 01-home
+
+# Documents: two files with their sizes; the back button returns
+tap 400 113
+waitfor pageStack.depth === 2 && !pageStack.busy && pageStack.currentItem.path.endsWith("/Documents")
+waitfor pageStack.currentItem.children[0].children[1].count === 2
+wait 500
+shot 02-documents
+tap 32 768
+waitfor pageStack.depth === 1 && !pageStack.busy
+
+# Downloads: a file of another type asks before it opens; No closes the dialog
+tap 400 176
+waitfor pageStack.depth === 2 && !pageStack.busy && pageStack.currentItem.path.endsWith("/Downloads")
+wait 500
+tap 400 113
+waitfor pageStack.currentItem.children[0].children.some(c => c.headingText === "Open file" && c.visible)
+wait 500
+shot 03-open-file-dialog
+tap 367 768
+waitfor !pageStack.currentItem.children[0].children.some(c => c.headingText === "Open file" && c.visible)
+tap 32 768
+waitfor pageStack.depth === 1 && !pageStack.busy
+
+# An empty folder
+tap 400 239
+waitfor pageStack.depth === 2 && !pageStack.busy && pageStack.currentItem.path.endsWith("/Empty folder")
+wait 500
+shot 04-empty-folder
+tap 32 768
+waitfor pageStack.depth === 1 && !pageStack.busy
+
+# Pictures: an image shows itself as the icon
+tap 400 365
+waitfor pageStack.depth === 2 && !pageStack.busy && pageStack.currentItem.path.endsWith("/Pictures")
+wait 1000
+shot 05-pictures
+tap 32 768
+waitfor pageStack.depth === 1 && !pageStack.busy
+
+# Drawer: show the hidden files, then hide them again; the drawer closes after each choice
+tap 32 400
+wait 1000
+shot 06-drawer
+tap 120 424
+waitfor pageStack.currentItem.children[0].children[1].count > 6
+wait 1000
+shot 07-hidden-files
+tap 32 400
+wait 1000
+tap 120 424
+waitfor pageStack.currentItem.children[0].children[1].count === 6
+
+# Drawer: create a folder; the app opens it
+tap 32 400
+wait 1000
+tap 120 374
+waitfor pageStack.depth === 2 && !pageStack.busy
+wait 500
+shot 08-new-folder-name
+tap 640 30
+type Holidays
+wait 300
+shot 09-new-folder-typed
+tap 960 768
+waitfor pageStack.depth === 2 && !pageStack.busy && pageStack.currentItem.path.endsWith("/Holidays")
+wait 1000
+shot 10-new-folder
+tap 32 768
+waitfor pageStack.depth === 1 && !pageStack.busy
+waitfor pageStack.currentItem.children[0].children[1].count === 7
+
+# The path field: add /Documents at the end and press Return; the same page shows the other folder
+tap 1270 31
+type /Documents
+key Return
+waitfor pageStack.depth === 1 && pageStack.currentItem.path.endsWith("/Documents")
+waitfor pageStack.currentItem.children[0].children[1].count === 2
+wait 500
+shot 11-path-typed
+
+# The root folder has no back button
+js window.cdInto("/", false)
+waitfor pageStack.depth === 2 && !pageStack.busy && pageStack.currentItem.path === "/"
+wait 1000
+shot 12-root
+js pageStack.pop()
+waitfor pageStack.depth === 1 && !pageStack.busy
+
+# Portrait: the list, the drawer (a tap on the header) and Create directory with Cancel
+js __window.width = 480
+js __window.height = 800
+wait 1500
+shot 13-portrait
+tap 240 30
+wait 1000
+shot 14-portrait-drawer
+tap 240 46
+waitfor pageStack.depth === 2 && !pageStack.busy
+wait 500
+shot 15-portrait-new-folder-name
+tap 120 768
+waitfor pageStack.depth === 1 && !pageStack.busy
+expect pageStack.currentItem.path.endsWith("/Documents")
