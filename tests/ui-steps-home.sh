@@ -15,6 +15,7 @@ printf 'This file may not be changed.\n' > Documents/read-only.txt
 chmod 444 Documents/read-only.txt
 cp "$(dirname "$0")/data/picture.png" Pictures/picture.png
 head -c 3000 /dev/zero > Downloads/archive.bin
+printf 'boot: started\nboot: ready\n' > Downloads/system.log
 printf 'hidden\n' > .hidden-file
 
 export HOME=$TEST_HOME
