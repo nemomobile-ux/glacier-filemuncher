@@ -71,7 +71,10 @@ Page {
                             var folderName = newFolder.inputText
                             dirModel.mkdir(folderName)
                             pageStack.pop();
-                            cdInto(path+"/"+folderName)
+                            // mkdir() opens the error dialog when it fails
+                            if (!errorDialog.visible) {
+                                cdInto(path+"/"+folderName)
+                            }
                         });
                     }
                 }

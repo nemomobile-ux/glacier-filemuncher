@@ -132,3 +132,18 @@ shot 15-portrait-new-folder-name
 tap 120 768
 waitfor pageStack.depth === 1 && !pageStack.busy
 expect pageStack.currentItem.path.endsWith("/Documents")
+
+# A name that exists already: the error dialog shows and the folder stays open
+tap 240 30
+wait 1000
+tap 240 46
+waitfor pageStack.depth === 2 && !pageStack.busy
+tap 240 100
+type notes.txt
+tap 360 768
+waitfor pageStack.currentItem.children[0].children.some(c => c.headingText === "Error creating new folder" && c.visible)
+wait 1000
+shot 16-portrait-folder-exists
+expect pageStack.depth === 1 && pageStack.currentItem.path.endsWith("/Documents")
+tap 360 768
+waitfor !pageStack.currentItem.children[0].children.some(c => c.headingText === "Error creating new folder" && c.visible)
