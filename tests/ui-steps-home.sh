@@ -14,6 +14,7 @@ printf 'Shopping list\n\n- milk\n- bread\n- apples\n' > Documents/notes.txt
 printf 'This file may not be changed.\n' > Documents/read-only.txt
 chmod 444 Documents/read-only.txt
 cp "$(dirname "$0")/data/picture.png" Pictures/picture.png
+printf 'not a picture\n' > Pictures/broken.png
 head -c 3000 /dev/zero > Downloads/archive.bin
 printf 'boot: started\nboot: ready\n' > Downloads/system.log
 printf 'hidden\n' > .hidden-file
