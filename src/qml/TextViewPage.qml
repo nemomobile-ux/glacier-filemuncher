@@ -30,7 +30,6 @@
  */
 
 import QtQuick
-import QtQuick.Controls
 import Nemo
 import Nemo.Controls
 import org.nemomobile.glacier.filemuncher
@@ -41,7 +40,7 @@ Page {
 
     headerTools:  HeaderToolsLayout {
         id: header
-        title: viewFile
+        title: qsTranslate("DirectoryPage", "File manager")
         showBackButton: true
     }
 
@@ -53,15 +52,50 @@ Page {
         id: fileTools
 
         onFileContentChanged: function(content) {
-            testo.text = content;
+            textView.text = content;
         }
     }
 
-    TextArea {
-        id:testo
-        anchors.fill: parent
-        readOnly: true
-        color: Theme.textColor
-        font.pixelSize: Theme.fontSizeMedium
+    Rectangle {
+        id: fileName
+        height: Theme.itemHeightLarge
+        color: Theme.accentColor
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+
+        Label {
+            anchors.left: parent.left
+            anchors.leftMargin: Theme.itemSpacingLarge
+            anchors.right: parent.right
+            anchors.rightMargin: Theme.itemSpacingLarge
+            anchors.verticalCenter: parent.verticalCenter
+            elide: Text.ElideLeft
+            text: viewFile
+        }
+    }
+
+    Flickable {
+        id: textFlickable
+        anchors.top: fileName.bottom
+        anchors.topMargin: Theme.itemSpacingMedium
+        anchors.left: parent.left
+        anchors.leftMargin: Theme.itemSpacingLarge
+        anchors.right: parent.right
+        anchors.rightMargin: Theme.itemSpacingLarge
+        anchors.bottom: parent.bottom
+        contentHeight: textView.height
+        clip: true
+
+        TextEdit {
+            id: textView
+            width: textFlickable.width
+            readOnly: true
+            wrapMode: TextEdit.Wrap
+            color: Theme.textColor
+            font.pixelSize: Theme.fontSizeMedium
+            font.family: Theme.fontFamily
+            font.styleName: Theme.fontStyleName
+        }
     }
 }

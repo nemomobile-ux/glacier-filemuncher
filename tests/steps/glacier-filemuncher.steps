@@ -3,7 +3,8 @@
 # Rows and buttons have no objectName: the steps tap window coordinates. Landscape 1280x800: header strip on the left
 # (back button at the bottom, a tap on the free strip opens the drawer), rows 63 px apart from y=113.
 # Portrait 480x800: header on top. Checks on the list use the content of the page (its first child): the list is
-# its second item, the dialogs are the items with a headingText.
+# its second item, the dialogs are the items with a headingText. In the text view the first item is the bar with the
+# file name, the second one the flickable text.
 # Not covered yet: the actions of a row (remove, details) open with press and hold, which the steps cannot do.
 js __window.width = 1280
 js __window.height = 800
@@ -19,10 +20,12 @@ waitfor pageStack.currentItem.children[0].children[1].count === 2
 wait 500
 shot 02-documents
 
-# notes.txt opens in the text view
+# notes.txt opens in the text view: the header has the app name, the bar the file name
 tap 400 113
 waitfor pageStack.depth === 3 && !pageStack.busy && pageStack.currentItem.viewFile.endsWith("/notes.txt")
-waitfor pageStack.currentItem.children[0].children[0].text.indexOf("Shopping list") === 0
+waitfor pageStack.currentItem.children[0].children[1].contentItem.children[0].text.indexOf("Shopping list") === 0
+expect pageStack.currentItem.headerTools.title === "File manager"
+expect pageStack.currentItem.children[0].children[0].children[0].text.endsWith("/Documents/notes.txt")
 wait 500
 shot 02-text-file
 tap 32 768
@@ -44,7 +47,7 @@ waitfor !pageStack.currentItem.children[0].children.some(c => c.headingText === 
 # A log file opens in the text view; back returns to Downloads
 tap 400 176
 waitfor pageStack.depth === 3 && !pageStack.busy && pageStack.currentItem.viewFile.endsWith("/system.log")
-waitfor pageStack.currentItem.children[0].children[0].text.indexOf("boot: ready") > 0
+waitfor pageStack.currentItem.children[0].children[1].contentItem.children[0].text.indexOf("boot: ready") > 0
 wait 500
 shot 03-log-file
 tap 32 768
