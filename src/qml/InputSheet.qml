@@ -63,12 +63,14 @@ Page {
 
     Button {
         id: cancel
-        width: parent.width / 2
+        width: (parent.width - Theme.itemSpacingSmall * 3) / 2
         height: Theme.itemHeightLarge
         text: qsTr("Cancel")
         anchors {
             left: parent.left
             bottom: parent.bottom
+            leftMargin: Theme.itemSpacingSmall
+            bottomMargin: Theme.itemSpacingSmall
         }
         onClicked: {
             pageStack.pop()
@@ -77,12 +79,14 @@ Page {
 
     Button {
         id: accept
-        width: parent.width / 2
+        width: (parent.width - Theme.itemSpacingSmall * 3) / 2
         height: Theme.itemHeightLarge
         text: qsTr("Ok")
         anchors {
             left: cancel.right
             bottom: parent.bottom
+            leftMargin: Theme.itemSpacingSmall
+            bottomMargin: Theme.itemSpacingSmall
         }
         onClicked: {
             accepted()

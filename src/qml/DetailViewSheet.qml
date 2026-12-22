@@ -218,12 +218,14 @@ Page {
 
     Button {
         id: rejectButton
-        width: parent.width / 2
+        width: (parent.width - Theme.itemSpacingSmall * 3) / 2
         height: Theme.itemHeightLarge
         text: qsTr("Cancel")
         anchors {
             left: parent.left
             bottom: parent.bottom
+            leftMargin: Theme.itemSpacingSmall
+            bottomMargin: Theme.itemSpacingSmall
         }
         onClicked: {
             pageStack.pop()
@@ -232,12 +234,14 @@ Page {
 
     Button {
         id: acceptButton
-        width: parent.width / 2
+        width: (parent.width - Theme.itemSpacingSmall * 3) / 2
         height: Theme.itemHeightLarge
         text: qsTr("Ok")
         anchors {
             left: rejectButton.right
             bottom: parent.bottom
+            leftMargin: Theme.itemSpacingSmall
+            bottomMargin: Theme.itemSpacingSmall
         }
         onClicked: {
             if (nameField.text != originalFileName) {
