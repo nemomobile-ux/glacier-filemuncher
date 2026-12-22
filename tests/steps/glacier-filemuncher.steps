@@ -96,6 +96,9 @@ tap 640 30
 type Holidays
 wait 300
 shot 09-new-folder-typed
+# Space between the buttons and around them, as in the dialogs of Nemo Controls
+expect __steps.item("accept").x > __steps.item("cancel").x + __steps.item("cancel").width
+expect __steps.item("cancel").x > 0
 tap 960 768
 waitfor pageStack.depth === 2 && !pageStack.busy && pageStack.currentItem.path.endsWith("/Holidays")
 wait 1000
