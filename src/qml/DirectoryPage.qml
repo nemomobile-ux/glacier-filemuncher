@@ -83,6 +83,7 @@ Page {
                 text:  dirModel.showHiddenFiles ? qsTr("Hide hidden files") : qsTr("Show hidden files")
                 onClicked: {
                     dirModel.showHiddenFiles = !dirModel.showHiddenFiles
+                    window.header.closeDrawer()
                 }
             }
         ]
