@@ -78,12 +78,14 @@ wait 1000
 shot 06-drawer
 tap 120 424
 waitfor pageStack.currentItem.children[0].children[1].count > 6
+expect __window.header.x === __window.header.closedX
 wait 1000
 shot 07-hidden-files
 tap 32 400
 wait 1000
 tap 120 424
 waitfor pageStack.currentItem.children[0].children[1].count === 6
+expect __window.header.x === __window.header.closedX
 
 # Drawer: create a folder; the app opens it
 tap 32 400
