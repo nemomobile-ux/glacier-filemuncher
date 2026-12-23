@@ -15,6 +15,9 @@ printf 'This file may not be changed.\n' > Documents/read-only.txt
 chmod 444 Documents/read-only.txt
 cp "$(dirname "$0")/data/picture.png" Pictures/picture.png
 printf 'not a picture\n' > Pictures/broken.png
+# Names that a URL must encode
+cp "$(dirname "$0")/data/picture.png" "Pictures/a b#1%.png"
+cp "$(dirname "$0")/data/picture.png" "Pictures/žluť.png"
 head -c 3000 /dev/zero > Downloads/archive.bin
 printf 'boot: started\nboot: ready\n' > Downloads/system.log
 printf 'hidden\n' > .hidden-file
