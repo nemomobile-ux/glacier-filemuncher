@@ -236,7 +236,8 @@ Page {
         acceptText: qsTr("Yes")
         cancelText: qsTr("No")
         onAccepted: {
-            Qt.openUrlExternally("file://" + page.selectedFilePath )
+            // Each part of the path is encoded, so that a space, "#" or "%" in a name stays part of the name
+            Qt.openUrlExternally("file://" + page.selectedFilePath.split("/").map(encodeURIComponent).join("/"))
         }
         visible: false
     }

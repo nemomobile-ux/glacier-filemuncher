@@ -1,0 +1,14 @@
+# Opens two pictures whose names need encoding in a URL; tests/open-file-url.sh checks the URLs.
+# The rows are found by their label, because the sort order of such names depends on the locale.
+waitfor pageStack.depth === 1 && !pageStack.busy && pageStack.currentItem.path !== ""
+js window.cdInto(pageStack.currentItem.path + "/Pictures", true)
+waitfor pageStack.depth === 2 && !pageStack.busy
+waitfor pageStack.currentItem.children[0].children[1].count === 4
+
+js pageStack.currentItem.children[0].children[1].contentItem.children.find(d => d.label === "a b#1%.png").clicked()
+waitfor pageStack.currentItem.children[0].children.some(c => c.headingText === "Open file" && c.visible)
+js pageStack.currentItem.children[0].children.find(c => c.headingText === "Open file").accepted()
+
+js pageStack.currentItem.children[0].children[1].contentItem.children.find(d => d.label === "žluť.png").clicked()
+waitfor pageStack.currentItem.children[0].children.some(c => c.headingText === "Open file" && c.visible)
+js pageStack.currentItem.children[0].children.find(c => c.headingText === "Open file").accepted()
