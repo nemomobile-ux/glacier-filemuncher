@@ -44,7 +44,6 @@ Page {
     property alias path: dirModel.path
     property bool isRootDirectory: false
     property string selectedFile
-    property string selectedFilePath
     property int selectedRow
 
     headerTools:  HeaderToolsLayout {
@@ -154,8 +153,9 @@ Page {
                   // Open text file
                     pageStack.push(Qt.resolvedUrl("TextViewPage.qml"), {"viewFile": filePath})
                 } else {
-                    page.selectedFilePath = model.filePath
-                    openFileDialog.visible = true
+                    // The portal asks for the app when the type has no default one.
+                    // Each part of the path is encoded, so that a space, "#" or "%" in a name stays part of the name
+                    Qt.openUrlExternally("file://" + model.filePath.split("/").map(encodeURIComponent).join("/"))
                 }
             }
             onWhantRemove: {
@@ -228,20 +228,6 @@ Page {
             }
         }
     }*/
-
-    QueryDialog {
-        id: openFileDialog
-        headingText: qsTr("Open file")
-        subLabelText: page.selectedFilePath
-        acceptText: qsTr("Yes")
-        cancelText: qsTr("No")
-        onAccepted: {
-            // Each part of the path is encoded, so that a space, "#" or "%" in a name stays part of the name
-            Qt.openUrlExternally("file://" + page.selectedFilePath.split("/").map(encodeURIComponent).join("/"))
-        }
-        visible: false
-    }
-
 
     QueryDialog {
         id: removeFileDialog
