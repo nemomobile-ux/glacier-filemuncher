@@ -1,5 +1,5 @@
-# glacier-filemuncher (Files): the home folder of tests/ui-steps-home.sh in landscape and portrait, folders, the open
-# dialog of a file, a text file, an empty folder, hidden files, a new folder, the path field and the root folder.
+# glacier-filemuncher (Files): the home folder of tests/ui-steps-home.sh in landscape and portrait, folders, opening
+# a file of another type, a text file, an empty folder, hidden files, a new folder, the path field and the root folder.
 # Rows and buttons have no objectName: the steps tap window coordinates. Landscape 1280x800: header strip on the left
 # (back button at the bottom, a tap on the free strip opens the drawer), rows 63 px apart from y=113.
 # Portrait 480x800: header on top. Checks on the list use the content of the page (its first child): the list is
@@ -33,16 +33,14 @@ waitfor pageStack.depth === 2 && !pageStack.busy
 tap 32 768
 waitfor pageStack.depth === 1 && !pageStack.busy
 
-# Downloads: a file of another type asks before it opens; No closes the dialog
+# Downloads: a file of another type goes to the system at once, no dialog asks first (open_file_url checks the URL)
 tap 400 176
 waitfor pageStack.depth === 2 && !pageStack.busy && pageStack.currentItem.path.endsWith("/Downloads")
 wait 500
 tap 400 113
-waitfor pageStack.currentItem.children[0].children.some(c => c.headingText === "Open file" && c.visible)
 wait 500
-shot 03-open-file-dialog
-tap 367 768
-waitfor !pageStack.currentItem.children[0].children.some(c => c.headingText === "Open file" && c.visible)
+expect pageStack.depth === 2
+expect !pageStack.currentItem.children[0].children.some(c => c.headingText !== undefined && c.visible)
 
 # A log file opens in the text view; back returns to Downloads
 tap 400 176
