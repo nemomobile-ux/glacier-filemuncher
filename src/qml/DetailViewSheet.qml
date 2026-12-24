@@ -34,7 +34,7 @@ import QtQuick
 import Nemo
 import Nemo.Controls
 import Nemo.Dialogs
-import org.nemomobile.glacier.filemuncher
+import Nemo.Filemuncher
 
 Page {
     id: sheet
