@@ -33,12 +33,16 @@
 import QtQuick
 import Nemo
 import Nemo.Controls
+import Nemo.Dialogs
+import org.nemomobile.glacier.filemuncher
 
 Page {
     id: sheet
     property QtObject model
     property int selectedRow
     property string originalFileName: model.fileName
+
+    signal renamed()
 
     Component.onCompleted: {
         // we should only enable this if there is something to save, and if
@@ -244,16 +248,27 @@ Page {
             bottomMargin: Theme.itemSpacingSmall
         }
         onClicked: {
-            if (nameField.text != originalFileName) {
-                var ret = false
-                //TODO: rework rename function
-                if (!ret) {
-                    // TODO: show a dialog here
-                    nameField.text = originalFileName
-                    console.log("rename failed; but we can't block the sheet closing. TODO! error handling.")
-                }
+            var error = fileTools.rename(model.filePath, nameField.text)
+            if (error === "") {
+                // The model reloads the folder and drops the row this page shows: close it first
+                pageStack.pop()
+                sheet.renamed()
+            } else {
+                errorDialog.subLabelText = error
+                errorDialog.open()
             }
         }
+    }
+
+    FileTools {
+        id: fileTools
+    }
+
+    QueryDialog {
+        id: errorDialog
+        headingText: qsTr("Error renaming")
+        acceptText: qsTr("Ok")
+        visible: false
     }
 }
 

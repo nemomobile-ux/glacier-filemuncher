@@ -148,6 +148,36 @@ shot 12-root
 js pageStack.pop()
 waitfor pageStack.depth === 1 && !pageStack.busy
 
+# Rename read-only.txt in its details (press and hold, then info): a name that exists shows an error and the details
+# stay open; a new name renames the file in the list
+hold 400 176
+wait 1000
+tap 157 176
+waitfor pageStack.depth === 2 && !pageStack.busy && __steps.item("nameField").text === "read-only.txt"
+wait 500
+shot 12a-details
+click nameField
+js __steps.item("nameField").selectAll()
+type notes.txt
+click acceptButton
+waitfor pageStack.currentItem.children[0].children.some(c => c.headingText === "Error renaming" && c.visible)
+wait 1000
+shot 12b-rename-exists
+expect pageStack.depth === 2
+tap 960 768
+waitfor !pageStack.currentItem.children[0].children.some(c => c.headingText === "Error renaming" && c.visible)
+click nameField
+js __steps.item("nameField").selectAll()
+type renamed.txt
+wait 300
+shot 12c-rename-typed
+click acceptButton
+waitfor pageStack.depth === 1 && !pageStack.busy
+waitfor pageStack.currentItem.children[0].children[1].itemAtIndex(1).label === "renamed.txt"
+expect pageStack.currentItem.children[0].children[1].count === 2
+wait 500
+shot 12d-renamed
+
 # Portrait: the list, the drawer (a tap on the header) and Create directory with Cancel
 js __window.width = 480
 js __window.height = 800
