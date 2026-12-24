@@ -91,6 +91,8 @@ Page {
             id: textView
             width: textFlickable.width
             readOnly: true
+            // A drag scrolls the text or goes back; selecting text with the mouse would take the drag
+            selectByMouse: false
             wrapMode: TextEdit.Wrap
             color: Theme.textColor
             font.pixelSize: Theme.fontSizeMedium
