@@ -50,6 +50,11 @@ QString FileTools::path() const
     return m_path;
 }
 
+bool FileTools::truncated() const
+{
+    return m_truncated;
+}
+
 void FileTools::loadFileContent()
 {
     if (m_path.isEmpty()) {
@@ -61,8 +66,13 @@ void FileTools::loadFileContent()
     txtLoader.load(m_path);
 }
 
-void FileTools::loadFileContentFinished(QString content)
+void FileTools::loadFileContentFinished(QString content, bool complete)
 {
+    bool truncated = !complete;
+    if (m_truncated != truncated) {
+        m_truncated = truncated;
+        emit truncatedChanged();
+    }
     if (m_fileContent != content) {
         m_fileContent = content;
         emit fileContentChanged(m_fileContent);

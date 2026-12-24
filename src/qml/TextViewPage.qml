@@ -84,7 +84,7 @@ Page {
         anchors.right: parent.right
         anchors.rightMargin: Theme.itemSpacingLarge
         anchors.bottom: parent.bottom
-        contentHeight: textView.height
+        contentHeight: truncatedLabel.visible ? truncatedLabel.y + truncatedLabel.height : textView.height
         clip: true
 
         TextEdit {
@@ -98,6 +98,17 @@ Page {
             font.pixelSize: Theme.fontSizeMedium
             font.family: Theme.fontFamily
             font.styleName: Theme.fontStyleName
+        }
+
+        Label {
+            id: truncatedLabel
+            anchors.top: textView.bottom
+            anchors.topMargin: Theme.itemSpacingMedium
+            width: textFlickable.width
+            visible: fileTools.truncated
+            wrapMode: Text.Wrap
+            font.italic: true
+            text: qsTr("This file is too large: only its beginning is shown.")
         }
     }
 }
