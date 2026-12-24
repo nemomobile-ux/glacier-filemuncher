@@ -18,6 +18,9 @@ printf 'not a picture\n' > Pictures/broken.png
 # Names that a URL must encode
 cp "$(dirname "$0")/data/picture.png" "Pictures/a b#1%.png"
 cp "$(dirname "$0")/data/picture.png" "Pictures/žluť.png"
+# A large text file, like a vCard with photos: 1.5 MB
+awk 'BEGIN { for (i = 0; i < 20000; i++) printf "BEGIN:VCARD\nVERSION:3.0\nFN:Contact %05d\nTEL:+420%09d\nEND:VCARD\n", i, i }' \
+	> Downloads/vcards.vcf
 head -c 3000 /dev/zero > Downloads/archive.bin
 printf 'boot: started\nboot: ready\n' > Downloads/system.log
 printf 'hidden\n' > .hidden-file

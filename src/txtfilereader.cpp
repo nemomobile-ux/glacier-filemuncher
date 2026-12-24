@@ -15,8 +15,8 @@ void TxtFileReader::load(QString path)
         qDebug() << "Can't open file";
     } else {
         QTextStream in(&textFile);
-        QString tmp = in.readAll();
-        emit resultReady(tmp);
+        QString tmp = in.read(MaxLength);
+        emit resultReady(tmp, in.atEnd());
     }
     textFile.close();
 }
