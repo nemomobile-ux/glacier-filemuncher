@@ -13,7 +13,7 @@ jobs:
       # Only the tests need these: Qt Test, the QML modules, the font and the icons of the theme
       extra-packages: >-
         cmake(Qt6Test) qt6-declarative-imports qtquickcontrols-nemo nemo-qml-plugin-folderlistmodel-qt6
-        google-opensans-fonts nemo-theme-glacier
+        nemo-qml-plugin-thumbnailer-qt6 google-opensans-fonts nemo-theme-glacier
       plain: |
         cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTS=ON
         cmake --build build

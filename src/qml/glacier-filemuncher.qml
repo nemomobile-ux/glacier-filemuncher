@@ -34,7 +34,7 @@ import QtQuick
 import QtQuick.Controls as QQC
 import Nemo
 import Nemo.Controls
-//import Nemo.Thumbnailer
+import Nemo.Thumbnailer
 
 ApplicationWindow {
     id: window
@@ -67,7 +67,8 @@ ApplicationWindow {
 
         if(object.mimeType) {
             if(object.mimeType.slice(0, 6) === "image/") {
-                return object.iconSource
+                // A file URL: the thumbnailer does not decode a plain path, which breaks on # and %
+                return "image://nemoThumbnail/file://" + object.filePath.split("/").map(encodeURIComponent).join("/")
             }
 
             if(object.mimeType === "application/x-rpm") {
