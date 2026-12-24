@@ -5,7 +5,7 @@ find_package(Glacier 1.2.11 COMPONENTS App REQUIRED)
 # The QML module of the application as it is installed
 add_custom_target(ui-steps-qml ALL
 	COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_SOURCE_DIR}/src/qml/api
-		${CMAKE_CURRENT_BINARY_DIR}/qml/org/nemomobile/filemuncher)
+		${CMAKE_CURRENT_BINARY_DIR}/qml/Nemo/Filemuncher)
 
 add_test(NAME ui_steps COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/ui-steps-home.sh ${CMAKE_CURRENT_BINARY_DIR}/ui-steps-home
 	$<TARGET_FILE:glacier-filemuncher>)

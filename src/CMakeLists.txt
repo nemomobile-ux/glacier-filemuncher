@@ -21,4 +21,4 @@ target_link_libraries(${PROJECT}
 install(TARGETS ${PROJECT} RUNTIME
 	DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(DIRECTORY qml/api/
-	DESTINATION ${QT_INSTALL_QML}/org/nemomobile/filemuncher/)
+	DESTINATION ${QT_INSTALL_QML}/Nemo/Filemuncher/)

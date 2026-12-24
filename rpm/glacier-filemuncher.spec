@@ -48,4 +48,4 @@ DESTDIR=%{buildroot} cmake --build . --target install
 %{_bindir}/glacier-filemuncher
 %{_datadir}/applications/glacier-filemuncher.desktop
 %{_datadir}/glacier-filemuncher/
-%{_libdir}/qt5/qml/org/nemomobile/filemuncher/*
+%{_libdir}/qt5/qml/Nemo/Filemuncher/*
