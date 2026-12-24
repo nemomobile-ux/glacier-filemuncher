@@ -38,3 +38,19 @@ target_link_libraries(tst_filetools
 	Qt6::Test)
 add_test(NAME tst_filetools COMMAND tst_filetools)
 set_tests_properties(tst_filetools PROPERTIES ENVIRONMENT "ASAN_OPTIONS=detect_leaks=1")
+
+# Every QML file of the application compiles: a file that no page opens yet still has to load
+file(STRINGS ${CMAKE_SOURCE_DIR}/src/qml/glacier-filemuncher.qrc QML_FILES REGEX "<file>.*\\.qml</file>")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/src/qml/glacier-filemuncher.qrc)
+set(QML_FILES_STEPS "waitfor pageStack.depth === 1 && !pageStack.busy\n")
+foreach(LINE ${QML_FILES})
+	string(REGEX REPLACE ".*<file>(.*)</file>.*" "\\1" QML_FILE "${LINE}")
+	string(APPEND QML_FILES_STEPS "js (c => { if (c.status !== Component.Ready) throw new Error(c.errorString()) })"
+		"(Qt.createComponent(\"qrc:/${QML_FILE}\"))\n")
+endforeach()
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/qml-files-load.steps "${QML_FILES_STEPS}")
+add_test(NAME qml_files_load COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/ui-steps-home.sh
+	${CMAKE_CURRENT_BINARY_DIR}/qml-files-load-home $<TARGET_FILE:glacier-filemuncher>)
+set_tests_properties(qml_files_load PROPERTIES
+	ENVIRONMENT "QT_QPA_PLATFORM=offscreen;GLACIER_TEST_STEPS=${CMAKE_CURRENT_BINARY_DIR}/qml-files-load.steps"
+	ENVIRONMENT_MODIFICATION "QML_IMPORT_PATH=path_list_prepend:${CMAKE_CURRENT_BINARY_DIR}/qml")
