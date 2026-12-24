@@ -42,14 +42,20 @@ wait 500
 expect pageStack.depth === 2
 expect !pageStack.currentItem.children[0].children.some(c => c.headingText !== undefined && c.visible)
 
-# A log file opens in the text view; back returns to Downloads
+# A log file opens in the text view; a drag on the text scrolls it, a swipe from the left edge of the text goes back
+# to Downloads (selecting text with the mouse took both drags)
 tap 400 176
 waitfor pageStack.depth === 3 && !pageStack.busy && pageStack.currentItem.viewFile.endsWith("/system.log")
 waitfor pageStack.currentItem.children[0].children[1].contentItem.children[0].text.indexOf("boot: ready") > 0
 wait 500
 shot 03-log-file
-tap 32 768
+drag 640 700 640 300
+waitfor pageStack.currentItem.children[0].children[1].contentY > 0
+wait 1000
+shot 03-log-file-scrolled
+drag 120 300 900 300
 waitfor pageStack.depth === 2 && !pageStack.busy && pageStack.currentItem.path.endsWith("/Downloads")
+wait 1000
 tap 32 768
 waitfor pageStack.depth === 1 && !pageStack.busy
 
