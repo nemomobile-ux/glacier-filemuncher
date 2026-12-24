@@ -31,6 +31,7 @@
  */
 
 import QtQuick
+import QtQuick.Controls as QQC
 import Nemo
 import Nemo.Controls
 //import Nemo.Thumbnailer
@@ -51,7 +52,7 @@ ApplicationWindow {
         if (component.status == Component.Ready) {
             // TODO: error handling
             var dirPage = component.createObject(window, {"path": path, "isRootDirectory": path == "/" ? true : false});
-            pageStack.push(dirPage, {}, immediate)
+            pageStack.push(dirPage, {}, immediate ? QQC.StackView.Immediate : QQC.StackView.PushTransition)
         } else {
             console.log("cdInto: error: " + component.errorString());
         }
