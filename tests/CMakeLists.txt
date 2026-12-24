@@ -25,3 +25,16 @@ add_test(NAME open_file_url COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/open-file-url.sh
 set_tests_properties(open_file_url PROPERTIES
 	ENVIRONMENT "QT_QPA_PLATFORM=offscreen;GLACIER_TEST_STEPS=${CMAKE_CURRENT_SOURCE_DIR}/steps/open-file-url.steps"
 	ENVIRONMENT_MODIFICATION "QML_IMPORT_PATH=path_list_prepend:${CMAKE_CURRENT_BINARY_DIR}/qml")
+
+# FileTools reads a text file. The asan job finds leaks here; the application itself leaks inside Qt.
+find_package(Qt6 COMPONENTS Test REQUIRED)
+add_executable(tst_filetools
+	tst_filetools.cpp
+	../src/filetools.cpp
+	../src/txtfilereader.cpp)
+target_include_directories(tst_filetools PRIVATE ../src)
+target_link_libraries(tst_filetools
+	Qt6::Core
+	Qt6::Test)
+add_test(NAME tst_filetools COMMAND tst_filetools)
+set_tests_properties(tst_filetools PROPERTIES ENVIRONMENT "ASAN_OPTIONS=detect_leaks=1")

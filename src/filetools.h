@@ -2,7 +2,6 @@
 #define FILETOOLS_H
 
 #include <QObject>
-#include <QThread>
 
 class FileTools : public QObject {
     Q_OBJECT
@@ -10,7 +9,6 @@ class FileTools : public QObject {
 
 public:
     explicit FileTools(QObject* parent = 0);
-    ~FileTools();
 
     QString path() const;
     Q_INVOKABLE void loadFileContent();
@@ -31,8 +29,6 @@ signals:
     void fileContentChanged(QString content);
 
 private:
-    QThread m_workerThread;
-
     QString m_path;
     QString m_fileContent;
     bool m_fLoad;

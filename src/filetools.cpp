@@ -40,12 +40,6 @@ FileTools::FileTools(QObject* parent)
 {
 }
 
-FileTools::~FileTools()
-{
-    m_workerThread.quit();
-    m_workerThread.wait();
-}
-
 QString FileTools::path() const
 {
     if (m_path.isEmpty()) {
@@ -62,11 +56,9 @@ void FileTools::loadFileContent()
         return;
     }
 
-    TxtFileReader* txtLoader = new TxtFileReader;
-    txtLoader->moveToThread(&m_workerThread);
-    connect(&m_workerThread, &QThread::finished, txtLoader, &QObject::deleteLater);
-    connect(txtLoader, &TxtFileReader::resultReady, this, &FileTools::loadFileContentFinished);
-    txtLoader->load(m_path);
+    TxtFileReader txtLoader;
+    connect(&txtLoader, &TxtFileReader::resultReady, this, &FileTools::loadFileContentFinished);
+    txtLoader.load(m_path);
 }
 
 void FileTools::loadFileContentFinished(QString content)
