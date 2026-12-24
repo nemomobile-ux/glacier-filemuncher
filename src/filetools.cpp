@@ -34,6 +34,11 @@
 
 #include <QDebug>
 #include <QFile>
+#include <QFileInfo>
+
+#include <cerrno>
+#include <cstdio>
+#include <cstring>
 
 FileTools::FileTools(QObject* parent)
     : QObject(parent)
@@ -64,6 +69,23 @@ void FileTools::loadFileContent()
     TxtFileReader txtLoader;
     connect(&txtLoader, &TxtFileReader::resultReady, this, &FileTools::loadFileContentFinished);
     txtLoader.load(m_path);
+}
+
+QString FileTools::rename(const QString& filePath, const QString& newName)
+{
+    if (newName.isEmpty() || newName == "." || newName == ".." || newName.contains('/')) {
+        return tr("A name must not be empty, \".\" or \"..\", and must not contain \"/\".");
+    }
+
+    QString newPath = QFileInfo(filePath).absolutePath() + "/" + newName;
+    if (QFileInfo::exists(newPath)) {
+        return tr("\"%1\" already exists.").arg(newName);
+    }
+
+    if (::rename(QFile::encodeName(filePath).constData(), QFile::encodeName(newPath).constData()) != 0) {
+        return QString::fromLocal8Bit(strerror(errno));
+    }
+    return QString();
 }
 
 void FileTools::loadFileContentFinished(QString content, bool complete)

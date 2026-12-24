@@ -14,6 +14,8 @@ public:
     QString path() const;
     bool truncated() const;
     Q_INVOKABLE void loadFileContent();
+    // Returns an error message, or an empty string on success
+    Q_INVOKABLE QString rename(const QString& filePath, const QString& newName);
 
 public slots:
     void setPath(QString path);

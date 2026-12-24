@@ -169,6 +169,7 @@ Page {
                     // TODO: error handling
                     var detailsSheet = component.createObject(page, {"model": model});
                     if(detailsSheet != null) {
+                        detailsSheet.renamed.connect(dirModel.refresh)
                         pageStack.push(detailsSheet)
                     }
                 }
