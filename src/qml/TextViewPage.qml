@@ -32,7 +32,7 @@
 import QtQuick
 import Nemo
 import Nemo.Controls
-import org.nemomobile.glacier.filemuncher
+import Nemo.Filemuncher
 
 Page {
     id: textViewPage

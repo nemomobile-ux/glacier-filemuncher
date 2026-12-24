@@ -56,7 +56,7 @@ Q_DECL_EXPORT int main(int argc, char** argv)
     context->setContextProperty("systemAvatarDirectory", QStandardPaths::writableLocation(QStandardPaths::PicturesLocation));
     context->setContextProperty("DocumentsLocation", QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation));
 
-    qmlRegisterType<FileTools>("org.nemomobile.glacier.filemuncher", 1, 0, "FileTools");
+    qmlRegisterType<FileTools>("Nemo.Filemuncher", 1, 0, "FileTools");
 
     QQuickWindow* window = GlacierApp::showWindow();
     window->setTitle(QObject::tr("Files"));
