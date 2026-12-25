@@ -1,1 +1,2 @@
+module Nemo.Filemuncher
 FileListDelegate 1.0 FileListDelegate.qml

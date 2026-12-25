@@ -37,7 +37,7 @@ import Nemo.Controls
 import Nemo.Dialogs
 
 import org.nemomobile.folderlistmodel
-import org.nemomobile.filemuncher
+import Nemo.Filemuncher
 
 Page {
     id: page
