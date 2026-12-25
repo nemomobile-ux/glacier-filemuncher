@@ -192,27 +192,6 @@ Page {
 
     // TODO: create menus only when needed, and share between pages
     /*Menu {
-        id: pageMenu
-        MenuLayout {
-                MenuItem { text: "Delete items"; onClicked: {
-                    var component = Qt.createComponent("FilePickerSheet.qml");
-                    if (component.status == Component.Ready) {
-                        // TODO: error handling
-                        var deletePicker = component.createObject(page, {"model": dirModel, "pickText": "Delete"});
-                        deletePicker.picked.connect(function(files) {
-                            console.log("deleting " + files)
-                            dirModel.rm(files)
-                        });
-                        deletePicker.open()
-                    } else {
-                        console.log("Delete Items: " + component.errorString())
-                    }
-                }
-            }
-        }
-    }*/
-
-    /*Menu {
         id: tapMenu
         MenuLayout {
             MenuItem {
