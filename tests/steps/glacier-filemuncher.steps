@@ -180,6 +180,17 @@ expect pageStack.currentItem.children[0].children[1].count === 2
 wait 500
 shot 12d-renamed
 
+# Share renamed.txt (press and hold, then share): the share page gets the file and its type
+hold 400 176
+wait 1000
+tap 220 176
+waitfor pageStack.depth === 2 && !pageStack.busy && pageStack.currentItem.filePath.endsWith("/Documents/renamed.txt")
+expect pageStack.currentItem.mimeType === "text/plain"
+wait 500
+shot 12e-share
+tap 32 768
+waitfor pageStack.depth === 1 && !pageStack.busy
+
 # Portrait: the list, the drawer (a tap on the header) and Create directory with Cancel
 js __window.width = 480
 js __window.height = 800

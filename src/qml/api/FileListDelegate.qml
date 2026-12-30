@@ -40,8 +40,10 @@ ListViewItemWithActions {
 
     signal whantRemove(string file)
     signal whantInfo(var model)
+    signal whantShare(string filePath, string mimeType)
 
     label: model.fileName
+    description: model.isFile ? model.fileSize : ""
     showNext: isDir
 
     width: parent ? parent.width : 0
@@ -75,19 +77,13 @@ ListViewItemWithActions {
             id: infoButton
             iconSource: "image://theme/info"
             onClicked: whantInfo(model)
+        },
+        ActionButton{
+            id: shareButton
+            iconSource: "image://theme/share-alt"
+            visible: !model.isDir
+            onClicked: whantShare(model.filePath, model.mimeType)
         }
     ]
-
-    Label {
-        id: fileSize
-        color: Theme.textColor
-        visible: model.isFile
-        text: model.fileSize
-        anchors{
-            right: parent.right
-            rightMargin: Theme.itemSpacingMedium
-            verticalCenter: parent.verticalCenter
-        }
-    }
 }
 

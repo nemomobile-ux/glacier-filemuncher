@@ -163,6 +163,10 @@ Page {
                 removeFileDialog.visible = true
             }
 
+            onWhantShare: function(filePath, mimeType) {
+                pageStack.push(Qt.resolvedUrl("SharePage.qml"), {"filePath": filePath, "mimeType": mimeType})
+            }
+
             onWhantInfo: {
                 var component = Qt.createComponent("DetailViewSheet.qml");
                 if (component.status == Component.Ready) {
