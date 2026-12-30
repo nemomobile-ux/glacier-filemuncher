@@ -7,6 +7,11 @@ add_custom_target(ui-steps-qml ALL
 	COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_SOURCE_DIR}/src/qml/api
 		${CMAKE_CURRENT_BINARY_DIR}/qml/Nemo/Filemuncher)
 
+# The QML module of the app; the share page with the stub org.glacier.transferengine
+set(UI_STEPS_IMPORT_PATH
+	QML_IMPORT_PATH=path_list_prepend:${CMAKE_CURRENT_BINARY_DIR}/qml
+	QML_IMPORT_PATH=path_list_prepend:${CMAKE_CURRENT_SOURCE_DIR}/stubs)
+
 add_test(NAME ui_steps COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/ui-steps-home.sh ${CMAKE_CURRENT_BINARY_DIR}/ui-steps-home
 	$<TARGET_FILE:glacier-filemuncher>)
 set(UI_STEPS_ENVIRONMENT
@@ -16,7 +21,7 @@ set(UI_STEPS_ENVIRONMENT
 set_tests_properties(ui_steps PROPERTIES
 	TIMEOUT 300
 	ENVIRONMENT "${UI_STEPS_ENVIRONMENT}"
-	ENVIRONMENT_MODIFICATION "QML_IMPORT_PATH=path_list_prepend:${CMAKE_CURRENT_BINARY_DIR}/qml")
+	ENVIRONMENT_MODIFICATION "${UI_STEPS_IMPORT_PATH}")
 
 # Files whose names need encoding in a URL (space, #, %, non-ASCII) open with the right URL: the offscreen platform
 # prints the URL that the app asks to open, tests/open-file-url.sh looks for it
@@ -53,4 +58,11 @@ add_test(NAME qml_files_load COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/ui-steps-home.s
 	${CMAKE_CURRENT_BINARY_DIR}/qml-files-load-home $<TARGET_FILE:glacier-filemuncher>)
 set_tests_properties(qml_files_load PROPERTIES
 	ENVIRONMENT "QT_QPA_PLATFORM=offscreen;GLACIER_TEST_STEPS=${CMAKE_CURRENT_BINARY_DIR}/qml-files-load.steps"
-	ENVIRONMENT_MODIFICATION "QML_IMPORT_PATH=path_list_prepend:${CMAKE_CURRENT_BINARY_DIR}/qml")
+	ENVIRONMENT_MODIFICATION "${UI_STEPS_IMPORT_PATH}")
+
+# The share action of a file and the share page (qmltestrunner, a stub org.glacier.transferengine)
+find_program(QMLTESTRUNNER qmltestrunner PATHS ${QT6_INSTALL_PREFIX}/${QT6_INSTALL_BINS} /usr/lib64/qt6/bin
+	/usr/lib/qt6/bin REQUIRED)
+add_test(NAME qml_share COMMAND ${QMLTESTRUNNER} -import ${CMAKE_CURRENT_SOURCE_DIR}/stubs
+	-import ${CMAKE_CURRENT_BINARY_DIR}/qml -input ${CMAKE_CURRENT_SOURCE_DIR}/qml)
+set_tests_properties(qml_share PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
