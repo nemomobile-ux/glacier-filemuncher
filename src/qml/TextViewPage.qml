@@ -30,6 +30,7 @@
  */
 
 import QtQuick
+import QtQuick.Controls as QQC
 import Nemo
 import Nemo.Controls
 import Nemo.Filemuncher
@@ -87,17 +88,72 @@ Page {
         contentHeight: truncatedLabel.visible ? truncatedLabel.y + truncatedLabel.height : textView.height
         clip: true
 
-        TextEdit {
+        QQC.TextArea {
             id: textView
             width: textFlickable.width
+            // At least as high as the view, so that a tap below a short text clears the selection
+            height: Math.max(implicitHeight, textFlickable.height)
+            padding: 0
+            leftPadding: 0
+            background: null
             readOnly: true
-            // A drag scrolls the text or goes back; selecting text with the mouse would take the drag
+            // A drag scrolls the text or goes back; press and hold selects a word instead
             selectByMouse: false
+            persistentSelection: true
             wrapMode: TextEdit.Wrap
             color: Theme.textColor
+            selectedTextColor: Theme.textColor
+            selectionColor: Theme.accentColor
             font.pixelSize: Theme.fontSizeMedium
             font.family: Theme.fontFamily
             font.styleName: Theme.fontStyleName
+
+            TapHandler {
+                id: selectHandler
+                onLongPressed: {
+                    textView.forceActiveFocus()
+                    textView.cursorPosition = textView.positionAt(selectHandler.point.position.x,
+                                                                  selectHandler.point.position.y)
+                    textView.selectWord()
+                    var wordEnd = textView.positionToRectangle(textView.selectionEnd)
+                    editMenu.popup(wordEnd.x, wordEnd.y + wordEnd.height)
+                }
+                onTapped: textView.deselect()
+            }
+
+            QQC.Menu {
+                id: editMenu
+                background: Rectangle {
+                    implicitWidth: Theme.itemWidthMedium
+                    color: Theme.backgroundColor
+                    border.color: Theme.fillDarkColor
+                    border.width: 1
+                }
+                delegate: QQC.MenuItem {
+                    id: menuItem
+                    objectName: menuItem.action ? menuItem.action.objectName : ""
+                    implicitWidth: Theme.itemWidthMedium
+                    implicitHeight: Theme.itemHeightSmall
+                    contentItem: Label {
+                        text: menuItem.text
+                        verticalAlignment: Text.AlignVCenter
+                    }
+                    background: Rectangle {
+                        color: menuItem.highlighted ? Theme.fillDarkColor : "transparent"
+                    }
+                }
+
+                QQC.Action {
+                    objectName: "copyAction"
+                    text: qsTr("Copy")
+                    onTriggered: textView.copy()
+                }
+                QQC.Action {
+                    objectName: "selectAllAction"
+                    text: qsTr("Select all")
+                    onTriggered: textView.selectAll()
+                }
+            }
         }
 
         Label {
