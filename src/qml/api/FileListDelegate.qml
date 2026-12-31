@@ -58,7 +58,16 @@ ListViewItemWithActions {
             sourceSize.width: width
             sourceSize.height: height
             fillMode: Image.PreserveAspectFit
-            source: failed ? "image://theme/file-image-o" : delegate.icon
+            // Theme icons are white files: they are asked for in the text color
+            source: {
+                if (failed) {
+                    return "image://theme/file-image-o?" + Theme.textColor
+                }
+                if (delegate.iconColorized && delegate.icon.startsWith("image://theme/")) {
+                    return delegate.icon + "?" + Theme.textColor
+                }
+                return delegate.icon
+            }
             onStatusChanged: {
                 if (status === Image.Error) {
                     failed = true
