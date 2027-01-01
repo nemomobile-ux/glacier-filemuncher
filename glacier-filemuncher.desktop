@@ -15,5 +15,5 @@ Name[vi]=Trình duyệt tệp
 
 [X-Sailjail]
 Permissions=UserDirs;RemovableMedia
-OrganizationName=NemoMobile
+OrganizationName=org.nemomobile
 ApplicationName=glacier-filemuncher
