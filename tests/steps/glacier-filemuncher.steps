@@ -29,6 +29,20 @@ expect pageStack.currentItem.children[0].children[0].children[0].text.endsWith("
 expect !__steps.item("truncatedLabel")
 wait 500
 shot 02-text-file
+# Press and hold selects the word under the finger and opens a menu; Select all selects the whole text; a tap on
+# the text clears the selection
+hold 190 94
+waitfor __steps.item("textView").selectedText === "list"
+waitfor __steps.item("copyAction") && __steps.item("selectAllAction")
+wait 500
+shot 02b-text-word-selected
+click selectAllAction
+waitfor __steps.item("textView").selectedText.length === __steps.item("textView").length
+expect !__steps.item("copyAction")
+wait 500
+shot 02c-text-all-selected
+tap 640 400
+waitfor __steps.item("textView").selectedText === ""
 tap 32 768
 waitfor pageStack.depth === 2 && !pageStack.busy
 tap 32 768
